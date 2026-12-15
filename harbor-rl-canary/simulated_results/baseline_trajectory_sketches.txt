@@ -1,0 +1,21 @@
+SIMULATED TRAJECTORY SKETCH — NOT A RAW HARBOR trajectory.json
+Condition: baseline
+Illustrative narrative only; replace with actual logs if available.
+
+Trial 1 (predicted binary=0, dense=0.20)
+  1. Inspect task instruction and expected input/output contract.
+  2. Inspect reconcile.py and identify likely defects.
+  3. Edit implementation and run a local smoke test.
+  4. Predicted outcome: Repairs the CLI parser but leaves status filtering and deduplication incorrect.
+
+Trial 2 (predicted binary=0, dense=0.50)
+  1. Inspect task instruction and expected input/output contract.
+  2. Inspect reconcile.py and identify likely defects.
+  3. Edit implementation and run a local smoke test.
+  4. Predicted outcome: Repairs CLI and status semantics; timezone-normalized latest-record selection remains incorrect.
+
+Trial 3 (predicted binary=0, dense=0.20)
+  1. Inspect task instruction and expected input/output contract.
+  2. Inspect reconcile.py and identify likely defects.
+  3. Edit implementation and run a local smoke test.
+  4. Predicted outcome: Changes output handling and CLI, but still includes PENDING rows and mishandles duplicate IDs.

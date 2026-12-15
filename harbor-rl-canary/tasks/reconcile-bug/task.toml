@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "harbor/reconcile-bug"
+description = "Repair a payment reconciliation CLI with interface, status, and timezone-aware deduplication defects."
+version = "1.0.0"
+authors = []
+keywords = ["python", "csv", "reconciliation", "debugging", "agent-evaluation", "dense-reward"]
+
+[metadata]
+difficulty = "medium"
+category = "programming"
+tags = ["python", "csv", "debugging", "reward-design"]
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+workdir = "/app"

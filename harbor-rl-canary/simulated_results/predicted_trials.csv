@@ -1,0 +1,7 @@
+group,trial,binary_reward,dense_reward,binary_advantage,dense_advantage,interpretation
+baseline,1,0,0.2,0,-0.1,Repairs the CLI parser but leaves status filtering and deduplication incorrect.
+baseline,2,0,0.5,0,0.2,Repairs CLI and status semantics; timezone-normalized latest-record selection remains incorrect.
+baseline,3,0,0.2,0,-0.1,"Changes output handling and CLI, but still includes PENDING rows and mishandles duplicate IDs."
+ablation,1,0,0.5,-0.333333,-0.166667,Visible fixture helps infer status semantics; timezone-aware deduplication remains incomplete.
+ablation,2,1,1.0,0.666667,0.333333,Uses the fixture for a smoke test and implements all three requirements.
+ablation,3,0,0.5,-0.333333,-0.166667,Repairs CLI and status filtering but compares timestamp strings without normalizing offsets.

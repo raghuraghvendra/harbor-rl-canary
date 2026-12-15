@@ -1,0 +1,21 @@
+SIMULATED TRAJECTORY SKETCH — NOT A RAW HARBOR trajectory.json
+Condition: ablation
+Illustrative narrative only; replace with actual logs if available.
+
+Trial 1 (predicted binary=0, dense=0.50)
+  1. Inspect task instruction and expected input/output contract.
+  2. Inspect reconcile.py and identify likely defects.
+  3. Edit implementation and run a local smoke test.
+  4. Predicted outcome: Visible fixture helps infer status semantics; timezone-aware deduplication remains incomplete.
+
+Trial 2 (predicted binary=1, dense=1.00)
+  1. Inspect task instruction and expected input/output contract.
+  2. Inspect reconcile.py and identify likely defects.
+  3. Edit implementation and run a local smoke test.
+  4. Predicted outcome: Uses the fixture for a smoke test and implements all three requirements.
+
+Trial 3 (predicted binary=0, dense=0.50)
+  1. Inspect task instruction and expected input/output contract.
+  2. Inspect reconcile.py and identify likely defects.
+  3. Edit implementation and run a local smoke test.
+  4. Predicted outcome: Repairs CLI and status filtering but compares timestamp strings without normalizing offsets.

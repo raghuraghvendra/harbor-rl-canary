@@ -1,0 +1,71 @@
+{
+  "notice": "SIMULATED ESTIMATES ONLY. These are illustrative predictions, not Harbor, Docker, or LLM execution results.",
+  "reward_definition": {
+    "binary": "1 only if all checks pass, otherwise 0",
+    "dense": "0.20 CLI + 0.30 status semantics + 0.50 deduplication/timezones"
+  },
+  "groups": {
+    "baseline": {
+      "status": "SIMULATED_ESTIMATE_NOT_OBSERVED",
+      "trials": [
+        {
+          "trial": 1,
+          "binary": 0,
+          "dense": 0.2,
+          "summary": "Repairs the CLI parser but leaves status filtering and deduplication incorrect.",
+          "binary_advantage": 0,
+          "dense_advantage": -0.1
+        },
+        {
+          "trial": 2,
+          "binary": 0,
+          "dense": 0.5,
+          "summary": "Repairs CLI and status semantics; timezone-normalized latest-record selection remains incorrect.",
+          "binary_advantage": 0,
+          "dense_advantage": 0.2
+        },
+        {
+          "trial": 3,
+          "binary": 0,
+          "dense": 0.2,
+          "summary": "Changes output handling and CLI, but still includes PENDING rows and mishandles duplicate IDs.",
+          "binary_advantage": 0,
+          "dense_advantage": -0.1
+        }
+      ],
+      "mean_binary": 0,
+      "mean_dense": 0.3
+    },
+    "ablation": {
+      "status": "SIMULATED_ESTIMATE_NOT_OBSERVED",
+      "trials": [
+        {
+          "trial": 1,
+          "binary": 0,
+          "dense": 0.5,
+          "summary": "Visible fixture helps infer status semantics; timezone-aware deduplication remains incomplete.",
+          "binary_advantage": -0.333333,
+          "dense_advantage": -0.166667
+        },
+        {
+          "trial": 2,
+          "binary": 1,
+          "dense": 1.0,
+          "summary": "Uses the fixture for a smoke test and implements all three requirements.",
+          "binary_advantage": 0.666667,
+          "dense_advantage": 0.333333
+        },
+        {
+          "trial": 3,
+          "binary": 0,
+          "dense": 0.5,
+          "summary": "Repairs CLI and status filtering but compares timestamp strings without normalizing offsets.",
+          "binary_advantage": -0.333333,
+          "dense_advantage": -0.166667
+        }
+      ],
+      "mean_binary": 0.333333,
+      "mean_dense": 0.666667
+    }
+  }
+}
